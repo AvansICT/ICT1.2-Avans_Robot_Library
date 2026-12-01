@@ -20,7 +20,9 @@ Button button = new Button(2);
 // Voorbeeld: Ultrasone afstandssensor (sensor)
 // Meet de afstand in centimeters.
 // Parameters: (pin)
-Ultrasonic ultrasonic = new Ultrasonic(6);
+// Ultrasonic ultrasonic = new Ultrasonic(6);
+UltrasonicRanger ultrasonicRanger = new UltrasonicRanger(6);
+UltrasonicRanger.SpeedOfSound = 343.0; // m/s
 
 // Voorbeeld: DHT11 temperatuur- en luchtvochtigheidssensor (sensor)
 // Leest de temperatuur en luchtvochtigheid.
@@ -102,7 +104,8 @@ while (true)
     Console.WriteLine($"Knop status: {button.GetState()}"); // Geeft een PinValue terug (High/Low)
 
     // Lees de afstand van de ultrasone sensor en print deze.
-    Console.WriteLine($"Afstand: {ultrasonic.GetUltrasoneDistance()} cm");
+    // Console.WriteLine($"Afstand: {ultrasonic.GetUltrasoneDistance()} cm");
+    Console.WriteLine($"Echotijd: {ultrasonicRanger.EchoTime}, afstand: {ultrasonicRanger.Distance}");
 
     // Lees de waarde van de lichtsensor en print deze (GetLux() retourneert -1 als er geen nieuwe waarde is).
     Console.WriteLine($"Lichtwaarde: {lightSensor.GetLux()}");
