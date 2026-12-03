@@ -60,11 +60,11 @@ Tips
 using Avans.StatisticalRobot;
 
 // Blink an LED on pin 5 every 500 ms
-BlinkLed blink = new BlinkLed(5, 500);
-Led led = new Led(4);
-Button btn = new Button(2);
-Ultrasonic ultra = new Ultrasonic(6);
-DHT11 climate = new DHT11(3);
+BlinkLed blink = new BlinkLed(22, 500);
+Led led = new Led(5);
+Button btn = new Button(6);
+Ultrasonic ultra = new Ultrasonic(16);
+DHT11 climate = new DHT11(18);
 LightSensor light = new LightSensor(0, 250); // analog A0, reads every 250 ms
 LCD16x2 lcd = new LCD16x2(0x3E);
 lcd.SetText("Hello Romi!");

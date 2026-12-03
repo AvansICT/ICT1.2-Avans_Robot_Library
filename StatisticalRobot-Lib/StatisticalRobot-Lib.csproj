@@ -9,7 +9,7 @@
     <PlatformTarget>ARM64</PlatformTarget>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <PackageId>Avans.StatisticalRobot</PackageId>
-    <Version>1.2.4</Version>
+    <Version>1.2.0</Version>
     <Authors>Marcel</Authors>
     <Company>Avans Hogeschool</Company>    
   </PropertyGroup>
