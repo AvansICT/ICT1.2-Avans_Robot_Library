@@ -34,7 +34,7 @@ namespace Avans.StatisticalRobot
                     Debug.WriteLine($"Error: {ex.Message}");
                     distance = (int) OperationRange.OutOfRange;
                 }
-                if (distance == (ushort) OperationRange.OutOfRange)
+                if (distance >= (ushort) OperationRange.OutOfRange)
                 {
                     // Use NaN (Not a Number) for out of range measurements
                     return double.NaN;
