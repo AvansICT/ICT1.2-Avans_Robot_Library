@@ -20,7 +20,9 @@ Button button = new Button(2);
 // Voorbeeld: Ultrasone afstandssensor (sensor)
 // Meet de afstand in centimeters.
 // Parameters: (pin)
-Ultrasonic ultrasonic = new Ultrasonic(6);
+// Ultrasonic ultrasonic = new Ultrasonic(6);
+UltrasonicRanger ultrasonicRanger = new UltrasonicRanger(6);
+UltrasonicRanger.SpeedOfSound = 343.0; // m/s
 
 // Voorbeeld: DHT11 temperatuur- en luchtvochtigheidssensor (sensor)
 // Leest de temperatuur en luchtvochtigheid.
@@ -38,6 +40,13 @@ LightSensor lightSensor = new LightSensor(0, 250); // A0
 // Parameters: (i2cAdres)
 LCD16x2 lcd = new LCD16x2(0x3E);
 lcd.SetText("Hallo, Robot!");
+
+// Voorbeeld: Air Quality Sensor V1.3
+AirQualitySensor airQualitySensor = new AirQualitySensor(0);
+if (!airQualitySensor.Init())
+{
+    Console.WriteLine("Error: failed to initialize the air quality sensor");
+}
 
 Robot.Wait(500); // Wacht 500 milliseconden
 
@@ -95,13 +104,36 @@ while (true)
     Console.WriteLine($"Knop status: {button.GetState()}"); // Geeft een PinValue terug (High/Low)
 
     // Lees de afstand van de ultrasone sensor en print deze.
-    Console.WriteLine($"Afstand: {ultrasonic.GetUltrasoneDistance()} cm");
+    // Console.WriteLine($"Afstand: {ultrasonic.GetUltrasoneDistance()} cm");
+    Console.WriteLine($"Echotijd: {ultrasonicRanger.EchoTime}, afstand: {ultrasonicRanger.Distance}");
 
     // Lees de waarde van de lichtsensor en print deze (GetLux() retourneert -1 als er geen nieuwe waarde is).
     Console.WriteLine($"Lichtwaarde: {lightSensor.GetLux()}");
 
     // Lees de temperatuur en luchtvochtigheid van de DHT11 sensor.
     Console.WriteLine($"Temperatuur: {dht11.Temperature}°C, Luchtvochtigheid: {dht11.RelativeHumidity}%");
+
+    // Test de output van de air quality sensor
+    // Gebruik b.v. alcohol op een wattenstaafje om de sensor iets te laten meten
+    int currentAirQuality = airQualitySensor.Slope();
+    switch (currentAirQuality)
+    {
+        case AirQualitySensor.FORCE_SIGNAL:
+            Console.WriteLine("Air quality: FORCE SIGNAL");
+            break;
+        case AirQualitySensor.HIGH_POLLUTION:
+            Console.WriteLine("Air quality: HIGH POLLUTION");
+            break;
+        case AirQualitySensor.LOW_POLLUTION:
+            Console.WriteLine("Air quality: LOW POLLUTION");
+            break;
+        case AirQualitySensor.FRESH_AIR:
+            Console.WriteLine("Air quality: FRESH AIR");
+            break;
+        default:
+            Console.WriteLine("Error: unknown air quality value");
+            break;
+    }
 
     // Lees de ingebouwde sensoren van de Romi robot.
     Console.WriteLine($"Batterijspanning: {Robot.ReadBatteryMillivolts()} mV");
