@@ -1,6 +1,6 @@
 # Build the robot lib and create a package.
 # When succesful publish it to nuget using Trusted Publishing (short lived API key)
-name: build and publish StatisticalRobot-Lib 
+name: Build & Publish StatisticalRobot-Lib (Trusted Publishing)
 
 on:
   workflow_dispatch:
