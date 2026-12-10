@@ -39,13 +39,11 @@ jobs:
 #      run: dotnet test -c Release --no-build --verbosity normal
     - name: Pack services
       run: dotnet pack -c Release --no-build --output . ${{env.PROJECT_FILE}}
-    - name: TEMPORARY Show NUGET_USER
-      run: echo "NuGet user is $NUGET_USER"
       # Get a short-lived NuGet API key
     - name: NuGet login (OIDC → temp API key)
       uses: NuGet/login@v1
       id: login
       with:
-        user: $NUGET_USER
+        user: hajlinde
     - name: Push to NuGet
       run: dotnet nuget push "*.nupkg" --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source ${{env.NUGET_URL}}
