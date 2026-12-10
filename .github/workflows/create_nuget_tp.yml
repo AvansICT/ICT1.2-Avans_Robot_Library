@@ -1,0 +1,48 @@
+# Build the robot lib and create a package.
+# When succesful publish it to nuget using Trusted Publishing (short lived API key)
+name: build and publish StatisticalRobot-Lib 
+
+on:
+  workflow_dispatch:
+# uncomment this when figured out how to increment nuget version in CI
+# (can't publish nuget package with same version, needs to be modified in csproj file. Option: use SED in pipeline?)
+#  push:
+#    branches: [ "main" ]
+#  pull_request:
+#    branches: [ "main" ]
+
+jobs:
+  build:
+    env:
+      PROJECT_FILE: StatisticalRobot-Lib/StatisticalRobot-Lib.csproj
+      NUGET_URL: https://api.nuget.org/v3/index.json
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write  # enable GitHub OIDC token issuance for this job
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 8.0.x
+    - name: Restore dependencies
+      run: dotnet restore ${{env.PROJECT_FILE}}
+    - name: Update version with new build number
+      run: |
+       echo "Using build number ${{github.run_number}}"
+       sed -i "s/\(<Version>\([0-9]\+\.\)\{2\}\)\([0-9]\+\)/\1${{github.run_number}}/" ${{env.PROJECT_FILE}}      
+    - name: Build
+      run: dotnet build -c Release --no-restore ${{env.PROJECT_FILE}}
+#    - name: Test # TODO: add some basic tests. For now skip this step :/
+#      run: dotnet test -c Release --no-build --verbosity normal
+    - name: Pack services
+      run: dotnet pack -c Release --no-build --output . ${{env.PROJECT_FILE}}
+      # Get a short-lived NuGet API key
+    - name: NuGet login (OIDC → temp API key)
+      uses: NuGet/login@v1
+      id: login
+      with:
+        user: AvansICT # Recommended: use a secret like ${{ secrets.NUGET_USER }} for your nuget.org username (profile name), NOT your email address
+    - name: Push to NuGet
+      run: dotnet nuget push "*.nupkg" --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source ${{env.NUGET_URL}}
