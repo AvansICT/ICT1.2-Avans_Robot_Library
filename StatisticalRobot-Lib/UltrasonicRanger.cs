@@ -5,10 +5,10 @@ using System.Diagnostics;
 namespace Avans.StatisticalRobot
 {
     /// <summary>
-    /// Represents the Grove Ultrasonic Ranger distance sensor
-    /// Handles triggering of the sensor and measuring the echo pulse duration
-    /// Can also calculate the distance from the echo pulse duration, provided that
-    /// the speed of sound is set
+    /// Class <c>UltrasonicRanger</c> represents the Grove Ultrasonic Ranger distance sensor.
+    /// <para> Handles triggering of the sensor and measuring the echo pulse duration. </para>
+    /// <para> Can also calculate the distance from the echo pulse duration, provided that
+    /// the speed of sound is set. </para>
     /// </summary>
     public class UltrasonicRanger
     {
@@ -37,9 +37,14 @@ namespace Avans.StatisticalRobot
         private static double _speedOfSoundMetersPerSecond = double.NaN; // Speed of sound in m/s is typically 343
 
         /// <summary>
-        /// The speed of sound in air, expressed in meters per second (m/s). This value must be positive.
-        /// Distance calculations are only performed when this value is set.
+        /// The speed of sound in air, expressed in meters per second (m/s).
         /// </summary>
+        /// <remarks>
+        /// Only positive values are accepted.
+        /// <para>
+        /// Distance calculations are only performed when this value is set.
+        /// </para>
+        /// </remarks>
         public static double SpeedOfSound
         {
             get
@@ -63,11 +68,13 @@ namespace Avans.StatisticalRobot
 
         /// <summary>
         /// The time (in microseconds) that it takes for the reflected ultrasonic sound pulse
-        /// to travel from an object back to the sensor (i.e. the one way time)
-        /// This value is zero if an object is out of range of the sensor
+        /// to travel from an object back to the sensor (i.e. the one way time).
         /// If the sensor is not ready to perform a new measurement, the previous measurement
-        /// values will be returned
+        /// values will be returned.
         /// </summary>
+        /// <remarks>
+        /// This value is <c>0</c> (zero) if an object is out of range of the sensor.
+        /// </remarks>
         public int EchoTime
         {
             get
@@ -82,11 +89,13 @@ namespace Avans.StatisticalRobot
 
         /// <summary>
         /// The measured distance (in millimeters) to an object, calculated from the echo time
-        /// using the currently set value for the speed of sound
-        /// This value is NaN if an object is out of range of the sensor
+        /// using the currently set value for the speed of sound.
         /// If the sensor is not ready to perform a new measurement, the previous measurement
-        /// values will be returned
+        /// values will be returned.
         /// </summary>
+        /// <remarks>
+        /// This value is NaN if an object is out of range of the sensor.
+        /// </remarks>
         public double Distance
         {
             get
@@ -113,10 +122,12 @@ namespace Avans.StatisticalRobot
         }
 
         /// <summary>
-        /// Represents the Grove Ultrasonic Ranger distance sensor
-        /// The speed of sound is undefined (NaN, Not a Number) until it
-        /// is explicitly set
+        /// Represents the Grove Ultrasonic Ranger distance sensor.
         /// </summary>
+        /// <remarks>
+        /// The speed of sound is undefined (NaN, Not a Number) until it
+        /// is explicitly set.
+        /// </remarks>
         /// <param name="pin">Pin number on grove board</param>
         public UltrasonicRanger(int pin)
         {
