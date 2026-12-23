@@ -20,7 +20,6 @@ Button button = new Button(2);
 // Voorbeeld: Ultrasone afstandssensor (sensor)
 // Meet de afstand in centimeters.
 // Parameters: (pin)
-// Ultrasonic ultrasonic = new Ultrasonic(6);
 UltrasonicRanger ultrasonicRanger = new UltrasonicRanger(6);
 UltrasonicRanger.SpeedOfSound = 343.0; // m/s
 
