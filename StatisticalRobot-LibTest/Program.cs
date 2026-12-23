@@ -104,8 +104,7 @@ while (true)
     Console.WriteLine($"Knop status: {button.GetState()}"); // Geeft een PinValue terug (High/Low)
 
     // Lees de afstand van de ultrasone sensor en print deze.
-    // Console.WriteLine($"Afstand: {ultrasonic.GetUltrasoneDistance()} cm");
-    Console.WriteLine($"Echotijd: {ultrasonicRanger.EchoTime}, afstand: {ultrasonicRanger.Distance}");
+    Console.WriteLine($"Echotijd: {ultrasonicRanger.EchoTime}, afstand: {ultrasonicRanger.Distance} cm");
 
     // Lees de waarde van de lichtsensor en print deze (GetLux() retourneert -1 als er geen nieuwe waarde is).
     Console.WriteLine($"Lichtwaarde: {lightSensor.GetLux()}");
